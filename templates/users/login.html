@@ -1,0 +1,26 @@
+{% extends '../base/_base.html' %}
+
+{% block content %}
+<div class="container">
+        <div class="col s12 offset-m2 m8">
+            <h1>Login</h1>
+            <form class="site-form" action="{% url 'users:login'%}" method="post">
+                {% csrf_token %}
+                 <div class="input-field col s6">
+                      <input id="identifier" name="identifier" type="text" class="validate" required>
+                      <label for="identifier">User Identifier</label>
+                 </div>
+                 <div class="input-field col s6">
+                      <input id="password" name="password" type="password" class="validate" requireds>
+                      <label for="password">Password</label>
+                 </div>
+             <div class="row">
+                 <div class="input-field col s12">
+                     <button class="waves-effect waves-light btn-small" type="submit">Login</button>
+                     <a href="{% url 'users:register' %}">Register</a>
+                 </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock  %}
